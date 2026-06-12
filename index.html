@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bright 2BR Sublet — West 66th St · Central Park &amp; Lincoln Center</title>
+<style>
+  :root{
+    --ink:#1d2230; --muted:#5d6473; --line:#e7e9ee; --bg:#ffffff;
+    --soft:#f6f7f9; --accent:#1f6f5c; --accent2:#16513f; --gold:#b88a3e;
+    --shadow:0 10px 30px rgba(20,30,40,.10);
+    --maxw:1120px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 22px}
+  h1,h2,h3{line-height:1.15;margin:0}
+  h2{font-size:clamp(1.5rem,3vw,2.1rem);letter-spacing:-.01em}
+  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:.74rem;color:var(--gold);font-weight:700}
+
+  /* NAV */
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+    backdrop-filter:saturate(160%) blur(10px);border-bottom:1px solid var(--line)}
+  .nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}
+  .brand span{color:var(--accent)}
+  nav.links{display:flex;gap:26px;font-size:.92rem;font-weight:600}
+  nav.links a{text-decoration:none;color:var(--muted)}
+  nav.links a:hover{color:var(--ink)}
+  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;
+    padding:11px 20px;border-radius:999px;font-weight:700;font-size:.92rem;border:none;cursor:pointer;
+    transition:.15s transform,.15s background}
+  .btn:hover{background:var(--accent2);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+  .btn.ghost:hover{background:var(--accent);color:#fff}
+  @media(max-width:760px){nav.links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:78vh;display:flex;align-items:flex-end;color:#fff;
+    background:#222 center/cover no-repeat;}
+  .hero::after{content:"";position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(0,0,0,.25),rgba(0,0,0,.10) 40%,rgba(0,0,0,.72));}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:54px;padding-top:80px}
+  .hero h1{font-size:clamp(2rem,5.2vw,3.7rem);font-weight:800;letter-spacing:-.02em;max-width:16ch;
+    text-shadow:0 2px 24px rgba(0,0,0,.35)}
+  .hero p.sub{font-size:clamp(1rem,2.2vw,1.3rem);margin-top:14px;max-width:46ch;opacity:.96}
+  .hero .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+  .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);
+    padding:7px 14px;border-radius:999px;font-size:.86rem;font-weight:600;backdrop-filter:blur(4px)}
+  .hero .cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+
+  /* FACTS BAR */
+  .facts{background:var(--ink);color:#fff}
+  .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px}
+  .fact{text-align:center}
+  .fact .n{font-size:1.5rem;font-weight:800;letter-spacing:-.02em}
+  .fact .l{font-size:.8rem;color:#aeb6c4;text-transform:uppercase;letter-spacing:.08em;margin-top:2px}
+  @media(max-width:620px){.facts .wrap{grid-template-columns:repeat(2,1fr)}}
+
+  section{padding:64px 0}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:62ch;margin-top:14px}
+  .section-head{margin-bottom:30px}
+
+  /* AMENITIES + NEIGHBORHOOD */
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.grid3{grid-template-columns:1fr}}
+  .card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:var(--shadow)}
+  .card h3{font-size:1.08rem;margin-bottom:6px}
+  .card p{color:var(--muted);margin:0;font-size:.96rem}
+  .ic{width:40px;height:40px;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center;
+    margin-bottom:12px;font-size:1.25rem}
+  ul.feat{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+  @media(max-width:620px){ul.feat{grid-template-columns:1fr}}
+  ul.feat li{position:relative;padding-left:26px;color:var(--ink);font-weight:500}
+  ul.feat li::before{content:"";position:absolute;left:0;top:7px;width:14px;height:9px;
+    border-left:2.5px solid var(--accent);border-bottom:2.5px solid var(--accent);transform:rotate(-45deg)}
+
+  /* GALLERY */
+  #gallery{background:var(--soft)}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:900px){.gal{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.gal{grid-template-columns:repeat(2,1fr)}}
+  .gal figure{margin:0;position:relative;overflow:hidden;border-radius:12px;cursor:pointer;aspect-ratio:3/4;background:#ddd;box-shadow:var(--shadow)}
+  .gal img{width:100%;height:100%;object-fit:cover;transition:.4s transform}
+  .gal figure:hover img{transform:scale(1.06)}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;color:#fff;font-size:.8rem;font-weight:600;
+    padding:22px 12px 10px;background:linear-gradient(transparent,rgba(0,0,0,.6));opacity:0;transition:.25s}
+  .gal figure:hover figcaption{opacity:1}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;background:rgba(8,10,14,.94);z-index:100;display:none;
+    align-items:center;justify-content:center}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:84vh;border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .lb .cap{position:absolute;bottom:26px;left:0;right:0;text-align:center;color:#fff;font-size:.95rem}
+  .lb button{position:absolute;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);
+    color:#fff;width:50px;height:50px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+  .lb .close{top:22px;right:22px}
+  .lb .prev{left:18px;top:50%;transform:translateY(-50%)}
+  .lb .next{right:18px;top:50%;transform:translateY(-50%)}
+
+  /* AVAILABILITY */
+  .avail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:start}
+  @media(max-width:900px){.avail-grid{grid-template-columns:1fr}}
+  .cal-wrap{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .months{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.months{grid-template-columns:1fr}}
+  .month h4{text-align:center;font-size:1rem;margin-bottom:10px}
+  .dow{display:grid;grid-template-columns:repeat(7,1fr);font-size:.66rem;color:var(--muted);text-align:center;margin-bottom:4px}
+  .days{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+  .day{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:.8rem;border-radius:7px;
+    color:#c2c6cf;user-select:none}
+  .day.in{background:var(--soft);color:var(--ink);cursor:pointer;font-weight:600}
+  .day.in:hover{background:#e3efe9}
+  .day.booked{background:#f3d7d4;color:#b3473d;cursor:not-allowed;text-decoration:line-through}
+  .day.sel{background:var(--accent);color:#fff}
+  .day.range{background:#cfe7df;color:var(--accent2)}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;margin-top:16px;font-size:.8rem;color:var(--muted)}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .sw{width:13px;height:13px;border-radius:4px;display:inline-block}
+
+  .quote{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);position:sticky;top:82px}
+  .quote h3{font-size:1.15rem;margin-bottom:4px}
+  .price-row{display:flex;align-items:baseline;gap:8px;margin:6px 0 16px}
+  .price-row .big{font-size:1.9rem;font-weight:800}
+  .price-row .per{color:var(--muted);font-size:.95rem}
+  .qline{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px dashed var(--line);font-size:.95rem}
+  .qline.total{border-bottom:none;font-weight:800;font-size:1.05rem;padding-top:14px}
+  .qline .muted{color:var(--muted)}
+  .pickhint{font-size:.85rem;color:var(--muted);margin:4px 0 14px}
+  .field{margin-bottom:12px}
+  .field label{display:block;font-size:.8rem;font-weight:700;margin-bottom:5px;color:var(--muted)}
+  .field input,.field textarea{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--soft)}
+  .field input:focus,.field textarea:focus{outline:none;border-color:var(--accent);background:#fff}
+  .note{font-size:.8rem;color:var(--muted);margin-top:10px}
+  .err{color:#b3473d;font-size:.85rem;min-height:1em;margin-top:4px}
+
+  /* CONTACT */
+  #contact{background:var(--ink);color:#fff}
+  #contact .lead{color:#b9c0cd}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:24px}
+  @media(max-width:760px){.contact-grid{grid-template-columns:1fr}}
+  .contact-card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:24px}
+  .contact-card a.big{font-size:1.2rem;font-weight:700;color:#fff;text-decoration:none}
+  .contact-card .btn{margin-top:10px}
+  #contact .field input,#contact .field textarea{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+  #contact .field label{color:#aeb6c4}
+
+  footer{background:#11141c;color:#8b93a3;font-size:.85rem;padding:30px 0}
+  footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+  .rules{display:flex;gap:18px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="wrap">
+    <div class="brand">West 66th <span>· Sublet</span></div>
+    <nav class="links">
+      <a href="#about">The Home</a>
+      <a href="#amenities">Building</a>
+      <a href="#location">Location</a>
+      <a href="#gallery">Photos</a>
+      <a href="#availability">Availability</a>
+    </nav>
+    <a href="#availability" class="btn">Check dates</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top" style="background-image:url('images/01-rooftop-skyline.jpg')">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#f0d9a8">Summer sublet · 2026</div>
+    <h1>Light-filled 2-bedroom between Central Park &amp; Lincoln Center</h1>
+    <p class="sub">A sunny, south-facing home on the 19th floor of a full-service tower on West 66th Street — with a spectacular rooftop, gym, and the 1 train at your door.</p>
+    <div class="meta">
+      <span class="pill">2 Bed · 2 Bath</span>
+      <span class="pill">19th floor · South exposure</span>
+      <span class="pill">2 min to Central Park</span>
+      <span class="pill">$2,500 / week</span>
+    </div>
+    <div class="cta">
+      <a href="#availability" class="btn">See availability &amp; book</a>
+      <a href="#gallery" class="btn ghost" style="color:#fff;border-color:#fff">View photos</a>
+    </div>
+  </div>
+</section>
+
+<!-- FACTS -->
+<div class="facts">
+  <div class="wrap">
+    <div class="fact"><div class="n">2 / 2</div><div class="l">Beds / Baths</div></div>
+    <div class="fact"><div class="n">19th</div><div class="l">Floor · Sun-drenched</div></div>
+    <div class="fact"><div class="n">$2,500</div><div class="l">Per week</div></div>
+    <div class="fact"><div class="n">Jul 26–Sep 5</div><div class="l">Available 2026</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Home</div>
+      <h2>Sun, space, and one of the best blocks in Manhattan</h2>
+      <p class="lead">Perched on the 19th floor with full southern exposure, this two-bedroom, two-bathroom apartment is flooded with light and sun all day. Two real bedrooms, two full bathrooms, an open kitchen, and an airy living room with skyline and Central Park views make it an easy place to live for a week or a summer. It sits steps from Central Park and across from Lincoln Center, in a neighborhood made for the opera, jazz, and great food.</p>
+    </div>
+    <ul class="feat">
+      <li>2 bedrooms &amp; 2 full bathrooms</li>
+      <li>South-facing — bright and sunny all day</li>
+      <li>19th-floor skyline &amp; Central Park views</li>
+      <li>Open kitchen, fully equipped</li>
+      <li>Full-service building</li>
+      <li>2 minutes from Central Park</li>
+      <li>1 train (66th St) directly in front</li>
+      <li>Minimum stay: 1 week · No pets</li>
+    </ul>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="amenities" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Building</div>
+      <h2>Resort-style amenities, in the building</h2>
+    </div>
+    <div class="grid3">
+      <div class="card">
+        <div class="ic">&#127961;</div>
+        <h3>Spectacular rooftop</h3>
+        <p>A landscaped rooftop with lounge and dining areas and panoramic views of the Manhattan skyline and Central Park — the perfect place to start or end the day.</p>
+      </div>
+      <div class="card">
+        <div class="ic">&#127947;</div>
+        <h3>Fitness center</h3>
+        <p>A well-equipped gym on site, so you can keep your routine without leaving the building.</p>
+      </div>
+      <div class="card">
+        <div class="ic">&#128187;</div>
+        <h3>Business center</h3>
+        <p>A quiet business center for working from home, calls, or printing — ideal for a longer summer stay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">The Neighborhood</div>
+      <h2>Lincoln Square — culture &amp; the park at your door</h2>
+      <p class="lead">One of Manhattan's most desirable neighborhoods, wedged between Central Park and the Hudson. Walk to the park in two minutes, to the Metropolitan Opera and Lincoln Center in five, and to dozens of restaurants, cafés, and jazz venues within blocks. The 1 train at 66th Street is right in front of the building, with easy connections across the city.</p>
+    </div>
+    <ul class="feat">
+      <li>2 minutes to Central Park</li>
+      <li>Across from Lincoln Center &amp; the Opera</li>
+      <li>1 train at 66th St — directly in front</li>
+      <li>Jazz clubs &amp; live music nearby</li>
+      <li>Endless dining, cafés &amp; markets</li>
+      <li>Quick access to Midtown &amp; Columbus Circle</li>
+    </ul>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Gallery</div>
+      <h2>Take a look around</h2>
+      <p class="lead">A dozen highlights from the apartment and rooftop. Click any photo to enlarge.</p>
+    </div>
+    <div class="gal" id="galGrid"></div>
+  </div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lightbox">
+  <button class="close" aria-label="Close">&times;</button>
+  <button class="prev" aria-label="Previous">&#10094;</button>
+  <img id="lbImg" src="" alt="">
+  <button class="next" aria-label="Next">&#10095;</button>
+  <div class="cap" id="lbCap"></div>
+</div>
+
+<!-- AVAILABILITY -->
+<section id="availability" style="background:var(--soft)">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Availability &amp; Booking</div>
+      <h2>Pick your dates</h2>
+      <p class="lead">Available <strong>July 26 – September 5, 2026</strong>. Minimum stay one week, $2,500 per week. Select a check-in and check-out date below to send us an inquiry.</p>
+    </div>
+    <div class="avail-grid">
+      <div class="cal-wrap">
+        <div class="months" id="months"></div>
+        <div class="legend">
+          <span><span class="sw" style="background:var(--soft);border:1px solid var(--line)"></span> Available</span>
+          <span><span class="sw" style="background:var(--accent)"></span> Your dates</span>
+          <span><span class="sw" style="background:#cfe7df"></span> In range</span>
+          <span><span class="sw" style="background:#f3d7d4"></span> Booked</span>
+        </div>
+      </div>
+
+      <div class="quote">
+        <h3>Your stay</h3>
+        <div class="price-row"><span class="big">$2,500</span><span class="per">/ week · prorated daily</span></div>
+        <div class="pickhint" id="pickHint">Click a check-in date, then a check-out date.</div>
+        <div class="qline"><span class="muted">Check-in</span><span id="qIn">—</span></div>
+        <div class="qline"><span class="muted">Check-out</span><span id="qOut">—</span></div>
+        <div class="qline"><span class="muted">Nights</span><span id="qNights">—</span></div>
+        <div class="qline total"><span>Estimated total</span><span id="qTotal">—</span></div>
+        <div class="err" id="calErr"></div>
+
+        <div style="margin-top:16px">
+          <div class="field"><label>Your name</label><input id="bName" type="text" placeholder="Jane Doe"></div>
+          <div class="field"><label>Email</label><input id="bEmail" type="email" placeholder="you@email.com"></div>
+          <div class="field"><label>Phone (optional)</label><input id="bPhone" type="text" placeholder="+1 …"></div>
+          <div class="field"><label>Message (optional)</label><textarea id="bMsg" rows="2" placeholder="How many guests, anything we should know…"></textarea></div>
+          <button class="btn" style="width:100%" id="bSubmit">Send booking inquiry</button>
+          <p class="note">This opens an email to the host with your dates and details. No payment is taken here.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" style="color:#f0d9a8">Get in touch</div>
+      <h2>Questions? Reach out anytime</h2>
+      <p class="lead">Happy to share more photos, the exact address, or answer anything about the apartment, the building, or the neighborhood.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3 style="margin-bottom:10px">Contact the host</h3>
+        <p style="color:#b9c0cd;margin:0 0 6px">Email</p>
+        <a class="big" href="mailto:denis.descause@gmail.com?subject=West%2066th%20St%20sublet%20inquiry">denis.descause@gmail.com</a>
+        <div><a class="btn" style="margin-top:16px" href="mailto:denis.descause@gmail.com?subject=West%2066th%20St%20sublet%20inquiry">Email us</a></div>
+        <p style="color:#b9c0cd;margin:18px 0 6px">Phone / text</p>
+        <a class="big" href="tel:+10000000000" id="phoneLink">Add your number</a>
+      </div>
+      <div class="contact-card">
+        <h3 style="margin-bottom:10px">Leave your details</h3>
+        <div class="field"><label>Name</label><input id="cName" type="text" placeholder="Your name"></div>
+        <div class="field"><label>Email</label><input id="cEmail" type="email" placeholder="you@email.com"></div>
+        <div class="field"><label>Message</label><textarea id="cMsg" rows="3" placeholder="Tell us your dates and a bit about you…"></textarea></div>
+        <button class="btn" style="width:100%" id="cSubmit">Send message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>West 66th Street · Lincoln Square, NYC · Summer 2026 sublet</div>
+    <div class="rules">
+      <span>Min. 1 week</span><span>$2,500 / week</span><span>No pets</span><span>South exposure · 19th fl</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   EASY TO EDIT — host settings
+   ============================================================ */
+const HOST_EMAIL = "denis.descause@gmail.com";
+const HOST_PHONE = "";            // e.g. "+1 212 555 1234"  (leave "" to hide)
+const WEEKLY_RATE = 2500;         // price per 7 nights
+const MIN_NIGHTS  = 7;            // minimum stay
+
+// Availability window(s). Add more objects here for future periods.
+const WINDOWS = [
+  { start: "2026-07-26", end: "2026-09-05" }   // inclusive check-in..check-out range
+];
+
+// Dates already booked (check-in inclusive, check-out exclusive).
+// Example: { start:"2026-08-02", end:"2026-08-09" }
+const BOOKED = [
+  // add booked ranges here as you get them
+];
+/* ============================================================ */
+
+const PHOTOS = [
+  ["images/01-rooftop-skyline.jpg","Private rooftop with Manhattan skyline views"],
+  ["images/02-living-room.jpg","Sun-filled living room, south exposure"],
+  ["images/03-living-light.jpg","Living area bathed in light"],
+  ["images/04-primary-bedroom.jpg","Primary bedroom"],
+  ["images/05-second-bedroom.jpg","Second bedroom"],
+  ["images/06-kitchen.jpg","Open kitchen"],
+  ["images/07-bathroom.jpg","One of two full bathrooms"],
+  ["images/08-central-park-view.jpg","Central Park views"],
+  ["images/09-skyline-view.jpg","Skyline views from the apartment"],
+  ["images/13-view-skyline.jpg","Midtown skyline view from the apartment windows"],
+  ["images/14-view-living-window.jpg","Skyline views from the living & dining area"],
+  ["images/15-view-bedroom-window.jpg","Floor-to-ceiling skyline views from the bedroom"],
+  ["images/16-view-dining-window.jpg","Sunlit dining by the window, skyline beyond"],
+  ["images/10-rooftop-lounge.jpg","Rooftop lounge & dining"],
+  ["images/11-rooftop-chairs.jpg","Rooftop sun deck"],
+  ["images/12-rooftop-dining.jpg","Rooftop dining with a view"]
+];
+
+/* ---------- gallery ---------- */
+const grid = document.getElementById('galGrid');
+PHOTOS.forEach((p,i)=>{
+  const fig=document.createElement('figure');
+  fig.innerHTML=`<img src="${p[0]}" alt="${p[1]}" loading="lazy"><figcaption>${p[1]}</figcaption>`;
+  fig.addEventListener('click',()=>openLb(i));
+  grid.appendChild(fig);
+});
+let lbIdx=0;
+const lb=document.getElementById('lightbox'), lbImg=document.getElementById('lbImg'), lbCap=document.getElementById('lbCap');
+function openLb(i){lbIdx=i;lbImg.src=PHOTOS[i][0];lbCap.textContent=PHOTOS[i][1];lb.classList.add('open');}
+function move(d){lbIdx=(lbIdx+d+PHOTOS.length)%PHOTOS.length;lbImg.src=PHOTOS[lbIdx][0];lbCap.textContent=PHOTOS[lbIdx][1];}
+lb.querySelector('.close').onclick=()=>lb.classList.remove('open');
+lb.querySelector('.next').onclick=e=>{e.stopPropagation();move(1)};
+lb.querySelector('.prev').onclick=e=>{e.stopPropagation();move(-1)};
+lb.addEventListener('click',e=>{if(e.target===lb)lb.classList.remove('open')});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
+  if(e.key==='Escape')lb.classList.remove('open');if(e.key==='ArrowRight')move(1);if(e.key==='ArrowLeft')move(-1);});
+
+/* ---------- date helpers ---------- */
+const DAY=86400000;
+const iso=d=>d.toISOString().slice(0,10);
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(Date.UTC(y,m-1,d));};
+function inWindow(d){return WINDOWS.some(w=>d>=parse(w.start)&&d<=parse(w.end));}
+function isBooked(d){return BOOKED.some(b=>d>=parse(b.start)&&d<parse(b.end));}
+
+/* ---------- calendar render ---------- */
+const monthsBox=document.getElementById('months');
+let selStart=null, selEnd=null;
+const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+function visibleMonths(){
+  const set=new Set();
+  WINDOWS.forEach(w=>{
+    let d=parse(w.start); const end=parse(w.end);
+    d=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),1));
+    while(d<=end){set.add(d.getUTCFullYear()+"-"+d.getUTCMonth());
+      d=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,1));}
+  });
+  return [...set].map(s=>s.split('-').map(Number));
+}
+
+function render(){
+  monthsBox.innerHTML='';
+  visibleMonths().forEach(([y,m])=>{
+    const wrap=document.createElement('div');wrap.className='month';
+    wrap.innerHTML=`<h4>${MN[m]} ${y}</h4>
+      <div class="dow"><div>S</div><div>M</div><div>T</div><div>W</div><div>T</div><div>F</div><div>S</div></div>`;
+    const days=document.createElement('div');days.className='days';
+    const first=new Date(Date.UTC(y,m,1));
+    for(let i=0;i<first.getUTCDay();i++)days.appendChild(document.createElement('div')).className='day';
+    const dim=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+    for(let dd=1;dd<=dim;dd++){
+      const d=new Date(Date.UTC(y,m,dd));
+      const el=document.createElement('div');el.className='day';el.textContent=dd;
+      if(inWindow(d)){
+        if(isBooked(d)){el.classList.add('booked');}
+        else{
+          el.classList.add('in');
+          if(selStart&&iso(d)===iso(selStart))el.classList.add('sel');
+          if(selEnd&&iso(d)===iso(selEnd))el.classList.add('sel');
+          if(selStart&&selEnd&&d>selStart&&d<selEnd)el.classList.add('range');
+          el.addEventListener('click',()=>pick(d));
+        }
+      }
+      days.appendChild(el);
+    }
+    wrap.appendChild(days);monthsBox.appendChild(wrap);
+  });
+}
+
+function rangeHasBooked(a,b){
+  for(let d=new Date(a.getTime()+DAY);d<b;d=new Date(d.getTime()+DAY))
+    if(isBooked(d))return true;
+  return false;
+}
+
+function pick(d){
+  const err=document.getElementById('calErr');err.textContent='';
+  if(!selStart||(selStart&&selEnd)){selStart=d;selEnd=null;}
+  else if(d<=selStart){selStart=d;selEnd=null;}
+  else{
+    if(rangeHasBooked(selStart,d)){err.textContent='That range overlaps booked dates — pick another check-out.';render();return;}
+    selEnd=d;
+  }
+  render();update();
+}
+
+function update(){
+  const qIn=document.getElementById('qIn'),qOut=document.getElementById('qOut'),
+    qN=document.getElementById('qNights'),qT=document.getElementById('qTotal'),
+    hint=document.getElementById('pickHint'),err=document.getElementById('calErr');
+  const fmt=d=>d?d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'}):'—';
+  qIn.textContent=fmt(selStart);qOut.textContent=fmt(selEnd);
+  if(selStart&&selEnd){
+    const nights=Math.round((selEnd-selStart)/DAY);
+    qN.textContent=nights+' night'+(nights>1?'s':'');
+    if(nights<MIN_NIGHTS){err.textContent=`Minimum stay is ${MIN_NIGHTS} nights (one week).`;qT.textContent='—';}
+    else{const total=Math.round(nights/7*WEEKLY_RATE);qT.textContent='$'+total.toLocaleString();err.textContent='';}
+    hint.textContent='Click a new check-in date to start over.';
+  }else if(selStart){qN.textContent='—';qT.textContent='—';hint.textContent='Now pick a check-out date.';}
+  else{qN.textContent='—';qT.textContent='—';hint.textContent='Click a check-in date, then a check-out date.';}
+}
+
+/* ---------- submit handlers ---------- */
+function mailto(subject,body){window.location.href=`mailto:${HOST_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;}
+
+document.getElementById('bSubmit').addEventListener('click',()=>{
+  const err=document.getElementById('calErr');
+  if(!selStart||!selEnd){err.textContent='Please select your check-in and check-out dates.';return;}
+  const nights=Math.round((selEnd-selStart)/DAY);
+  if(nights<MIN_NIGHTS){err.textContent=`Minimum stay is ${MIN_NIGHTS} nights.`;return;}
+  const name=document.getElementById('bName').value.trim();
+  const email=document.getElementById('bEmail').value.trim();
+  if(!name||!email){err.textContent='Please add your name and email.';return;}
+  const total=Math.round(nights/7*WEEKLY_RATE);
+  const fmt=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+  const body=`Hi Denis,
+
+I'd like to book your West 66th Street apartment:
+
+Check-in:  ${fmt(selStart)}
+Check-out: ${fmt(selEnd)}
+Nights:    ${nights}
+Estimate:  $${total.toLocaleString()} (at $${WEEKLY_RATE}/week)
+
+Name:  ${name}
+Email: ${email}
+Phone: ${document.getElementById('bPhone').value.trim()||'—'}
+
+${document.getElementById('bMsg').value.trim()}
+
+Thanks!`;
+  mailto(`Booking inquiry — ${fmt(selStart)} to ${fmt(selEnd)}`,body);
+});
+
+document.getElementById('cSubmit').addEventListener('click',()=>{
+  const name=document.getElementById('cName').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const msg=document.getElementById('cMsg').value.trim();
+  const body=`Name: ${name}
+Email: ${email}
+
+${msg}`;
+  mailto('West 66th St sublet — message',body);
+});
+
+/* ---------- phone wiring ---------- */
+(function(){
+  const link=document.getElementById('phoneLink');
+  if(HOST_PHONE){link.textContent=HOST_PHONE;link.href='tel:'+HOST_PHONE.replace(/[^+\d]/g,'');}
+})();
+
+render();update();
+</script>
+</body>
+</html>
